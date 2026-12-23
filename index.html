@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Study Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- ヘッダー -->
+        <header class="header">
+            <div class="header-title">
+                <img src="images/sample.png" alt="ToDoリストのイラスト">
+                <div>
+                    <h1>My Study Planner</h1>
+                    <p>毎日の課題を、ひとつずつ。</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- 課題数 -->
+        <section class="summary">
+            <div class="summary-card">
+                <span class="summary-label">すべての課題</span>
+                <strong id="totalCount">0</strong>
+            </div>
+
+            <div class="summary-card">
+                <span class="summary-label">残りの課題</span>
+                <strong id="remainingCount">0</strong>
+            </div>
+
+            <div class="summary-card">
+                <span class="summary-label">完了した課題</span>
+                <strong id="completedCount">0</strong>
+            </div>
+        </section>
+
+        <!-- カレンダー -->
+        <section class="calendar-section">
+            <div class="section-heading">
+                <h2>Calendar</h2>
+                <p>課題に取り組む日を選択してください。</p>
+            </div>
+
+            <div class="calendar">
+                <div class="calendar-header">
+                    <button id="prevMonth" class="month-button">‹</button>
+                    <h3 id="monthYear"></h3>
+                    <button id="nextMonth" class="month-button">›</button>
+                </div>
+
+                <div class="calendar-weekdays">
+                    <div>日</div>
+                    <div>月</div>
+                    <div>火</div>
+                    <div>水</div>
+                    <div>木</div>
+                    <div>金</div>
+                    <div>土</div>
+                </div>
+
+                <div id="calendarDays" class="calendar-days"></div>
+            </div>
+
+            <p class="selected-date">
+                選択中の日付：
+                <strong id="selectedDateText"></strong>
+            </p>
+        </section>
+
+        <!-- 課題追加 -->
+        <section class="task-section">
+            <div class="section-heading">
+                <h2>New Task</h2>
+                <p>課題の内容と範囲を登録しましょう。</p>
+            </div>
+
+            <form id="taskForm" class="task-form">
+
+                <label for="subject">教科</label>
+                <select id="subject" required>
+                    <option value="">教科を選択してください</option>
+                    <option value="国語">国語</option>
+                    <option value="数学">数学</option>
+                    <option value="英語">英語</option>
+                    <option value="理科">理科</option>
+                    <option value="社会">社会</option>
+                    <option value="その他">その他</option>
+                </select>
+
+                <label for="taskTitle">課題名</label>
+                <input
+                    type="text"
+                    id="taskTitle"
+                    placeholder="例：数学の問題集"
+                    required
+                >
+
+                <label for="taskRange">課題の範囲</label>
+                <input
+                    type="text"
+                    id="taskRange"
+                    placeholder="例：教科書 P.20〜P.35"
+                >
+
+                <button type="submit" class="add-button">
+                    ＋ 課題を追加する
+                </button>
+
+            </form>
+        </section>
+
+        <!-- 課題一覧 -->
+        <section class="list-section">
+            <div class="section-heading">
+                <h2>My Tasks</h2>
+                <p>選択した日付の課題一覧です。</p>
+            </div>
+
+            <div id="taskList" class="task-list">
+                <p class="empty-message">まだやることがありません。</p>
+            </div>
+        </section>
+
+        <footer>
+            <p>My Study Planner</p>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
